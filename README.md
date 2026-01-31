@@ -151,6 +151,15 @@ config.computeUnits = .all
 #endif
 ```
 
+## Acknowledgments
+
+- [Depth Anything V2](https://huggingface.co/apple/coreml-depth-anything-v2-small) - CoreML model by Apple
+- [Depth Anything](https://github.com/LiheYoung/Depth-Anything) - Original research by Lihe Yang et al.
+
 ## License
 
 MIT License
+
+## Version History
+
+- **v1.0** - Initial release with depth estimation and immersive display

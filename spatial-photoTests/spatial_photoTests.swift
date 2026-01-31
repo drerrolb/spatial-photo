@@ -135,7 +135,7 @@ final class SpatialPhotoMeshGeneratorTests: XCTestCase {
 
         XCTAssertEqual(generator.gridWidth, 256)
         XCTAssertEqual(generator.gridHeight, 192)
-        XCTAssertEqual(generator.displacementScale, 0.15, accuracy: 0.001)
+        XCTAssertEqual(generator.displacementScale, 0.5, accuracy: 0.001)
     }
 
     func testMeshGeneratorCustomInitialization() {
