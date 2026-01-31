@@ -7,20 +7,38 @@
 
 import SwiftUI
 import RealityKit
-import RealityKitContent
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Model3D(named: "Scene", bundle: realityKitContentBundle)
-                .padding(.bottom, 50)
+    @Environment(SpatialPhotoViewModel.self) private var viewModel
+    @Environment(\.openImmersiveSpace) private var openImmersiveSpace
+    @Environment(\.dismissImmersiveSpace) private var dismissImmersiveSpace
 
-            Text("Hello, world!")
-        }
-        .padding()
+    var body: some View {
+        PhotoPickerView()
+            .onChange(of: viewModel.showImmersiveSpace) { _, shouldShow in
+                Task {
+                    if shouldShow {
+                        let result = await openImmersiveSpace(id: "SpatialPhotoSpace")
+                        switch result {
+                        case .opened:
+                            viewModel.immersiveSpaceIsShown = true
+                        case .error, .userCancelled:
+                            viewModel.showImmersiveSpace = false
+                            viewModel.immersiveSpaceIsShown = false
+                        @unknown default:
+                            viewModel.showImmersiveSpace = false
+                            viewModel.immersiveSpaceIsShown = false
+                        }
+                    } else if viewModel.immersiveSpaceIsShown {
+                        await dismissImmersiveSpace()
+                        viewModel.immersiveSpaceIsShown = false
+                    }
+                }
+            }
     }
 }
 
 #Preview(windowStyle: .automatic) {
     ContentView()
+        .environment(SpatialPhotoViewModel())
 }
